@@ -1,0 +1,6 @@
+sudo apt install gpg && sudo apt install curl && curl -s https://packages.wazuh.com/key/GPG-KEY-WAZUH \ | sudo gpg --dearmor -o /usr/share/keyrings/wazuh.gpg && sudo chmod 644 /usr/share/keyrings/wazuh.gpg && echo "deb [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/apt/ stable main" \ | sudo tee /etc/apt/sources.list.d/wazuh.list && wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.12.0-1_amd64.deb && sudo WAZUH_MANAGER='192.168.1.104' WAZUH_AGENT_NAME='parrot' dpkg -i ./wazuh-agent_4.12.0-1_amd64.deb && sudo systemctl daemon-reload && sudo systemctl enable wazuh-agent && sudo systemctl start wazuh-agent
+
+
+
+
+Invoke-WebRequest -Uri https://packages.wazuh.com/4.x/windows/wazuh-agent-4.12.0-1.msi -OutFile $env:tmp\wazuh-agent; msiexec.exe /i $env:tmp\wazuh-agent /q WAZUH_MANAGER='192.168.1.104' WAZUH_AGENT_GROUP='windows' WAZUH_AGENT_NAME='win7-vm' 
